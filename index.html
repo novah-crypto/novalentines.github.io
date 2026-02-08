@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Romantic Confession</title>
+  
+  <!-- Elegant Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+      position: relative;
+      color: #fff;
+      text-align: center;
+      transition: background-image 1.5s ease;
+    }
+
+    /* All backgrounds now use the same red flower */
+    body,
+    body.pink,
+    body.red,
+    body.black {
+      background-image: url('https://images.unsplash.com/photo-1598445432719-9c9f3d1849b7?auto=format&fit=crop&w=1920&q=80');
+    }
+
+    .caption {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      max-width: 85%;
+      line-height: 1.5;
+      padding: 0 1.5rem;
+    }    .buttons {
+      display: flex;
+      gap: 2rem;
+    }
+
+    button {
+      padding: 12px 32px;
+      font-size: 1.2rem;
+      font-family: inherit;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Falling Hearts */
+    .heart {
+      position: absolute;
+      top: -20px;
+      color: #ff6b9d;
+      font-size: 24px;
+      opacity: 0;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .caption {
+        font-size: 1.4rem;
+        padding: 0 1rem;
+      }
+      .buttons {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      button {
+        width: 80%;      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="caption">
+    Hey you… 💕<br>
+    Valentine’s Day may only come once a year, but it’s the perfect little nudge to remind you how deeply you mean to me. 💫<br><br>
+
+    Every laugh we share 😊, every quiet moment 🤍, every tiny thing you do—it all weaves into something truly magical. ✨<br><br>
+
+    So… will you be my Valentine? Not just on February 14th… but for all the days after, too? 📅➡️❤️<br><br>
+
+    I’d love nothing more than to spend it (and every day) with you—<br>
+    🍫 sharing chocolate,<br>
+    💃🕺 dancing in the kitchen,<br>
+    or just sitting side by side, watching the world go by 🌆.<br><br>
+
+    You’re my favorite person. Always & forever… ♾️ 💞
+  </div>
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No ❌</button>
+  </div>
+
+  <!-- Audio Elements (hidden) -->
+  <audio id="yesAudio" preload="auto">
+    <source src="https://example.com/luther-kendrick.mp3" type="audio/mpeg">
+    <!-- Replace with your own hosted romantic audio -->
+  </audio>
+  <audio id="noAudio" preload="auto">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-buzzer-fail-sound-960.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const yesAudio = document.getElementById('yesAudio');
+    const noAudio = document.getElementById('noAudio');
+    const caption = document.querySelector('.caption');
+    const buttonsContainer = document.querySelector('.buttons');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.innerHTML = '❤️';
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 400);
+
+    yesBtn.addEventListener('click', () => {
+      yesAudio.currentTime = 0;
+      yesAudio.play().catch(e => console.log("Audio play blocked:", e));
+
+      // Update the message
+      caption.innerHTML = 'Thank you, my love ❤️<br>For saying yes!<br>See you on the 14th… 💕';
+
+      // Fade out buttons
+      buttonsContainer.style.opacity = '0';
+      setTimeout(() => {
+        buttonsContainer.style.display = 'none';
+      }, 500);
+    });
+
+    noBtn.addEventListener('click', () => {
+      noAudio.currentTime = 0;
+      noAudio.play().catch(e => console.log("Audio play blocked:", e));
+      // Optional: add fun behavior later if desired!
+    });
+  </script>
+</body>
+  </html>
